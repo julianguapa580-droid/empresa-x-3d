@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empresa X — Experiencia 3D</title>
+  <meta name="description" content="Sitio web 3D oficial de Empresa X. Innovación, tecnología y diseño inmersivo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">X</div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+      <p>Cargando experiencia 3D...</p>
+    </div>
+  </div>
+
+  <!-- Canvas 3D -->
+  <canvas id="canvas3d"></canvas>
+
+  <!-- Overlay UI -->
+  <div id="ui">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="logo-mark">X</span>
+        <span class="logo-text">EMPRESA X</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#inicio" class="active" data-section="inicio">Inicio</a></li>
+        <li><a href="#servicios" data-section="servicios">Servicios</a></li>
+        <li><a href="#proyectos" data-section="proyectos">Proyectos</a></li>
+        <li><a href="#contacto" data-section="contacto">Contacto</a></li>
+      </ul>
+      <button class="nav-cta" id="ctaBtn">Hablar con nosotros</button>
+      <button class="nav-toggle" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="section hero">
+      <div class="hero-content">
+        <p class="eyebrow">Experiencia inmersiva</p>
+        <h1>
+          El futuro se<br />
+          <span class="gradient-text">diseña en 3D</span>
+        </h1>
+        <p class="hero-sub">
+          Empresa X transforma ideas en experiencias digitales tridimensionales.
+          Tecnología, diseño y rendimiento al servicio de tu marca.
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary" id="exploreBtn">Explorar en 3D</button>
+          <button class="btn secondary" id="scrollBtn">Ver servicios</button>
+        </div>
+      </div>
+      <div class="hero-hint">
+        <span>Arrastra para rotar · Scroll para zoom</span>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios" class="section services hidden-section">
+      <div class="section-inner">
+        <p class="eyebrow">Qué hacemos</p>
+        <h2>Servicios de <span class="gradient-text">alto impacto</span></h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Webs 3D & WebGL</h3>
+            <p>Sitios inmersivos con Three.js, interacciones fluidas y rendimiento optimizado para todos los dispositivos.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Product Visualization</h3>
+            <p>Configuradores 3D, showrooms virtuales y renders en tiempo real para e-commerce y presentaciones.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Experiencias AR/VR</h3>
+            <p>Realidad aumentada y virtual para eventos, formación y storytelling de marca.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">04</div>
+            <h3>Branding Digital</h3>
+            <p>Identidad visual, motion design y sistemas de diseño listos para el metaverso y más allá.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="proyectos" class="section projects hidden-section">
+      <div class="section-inner">
+        <p class="eyebrow">Casos de éxito</p>
+        <h2>Proyectos <span class="gradient-text">destacados</span></h2>
+        <div class="project-grid">
+          <div class="project-card">
+            <div class="project-num">01</div>
+            <h3>Nexus Showroom</h3>
+            <p>Showroom 3D interactivo para una marca de automoción premium. +40% tiempo de sesión.</p>
+            <span class="tag">WebGL · Configurador</span>
+          </div>
+          <div class="project-card">
+            <div class="project-num">02</div>
+            <h3>Orbit Brand Hub</h3>
+            <p>Portal inmersivo con navegación espacial y storytelling 3D para lanzamiento de producto.</p>
+            <span class="tag">Three.js · Motion</span>
+          </div>
+          <div class="project-card">
+            <div class="project-num">03</div>
+            <h3>Pulse Experience</h3>
+            <p>Experiencia AR en eventos físicos sincronizada con una web 3D en tiempo real.</p>
+            <span class="tag">AR · Real-time</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="section contact hidden-section">
+      <div class="section-inner contact-inner">
+        <div class="contact-info">
+          <p class="eyebrow">Hablemos</p>
+          <h2>¿Listo para crear<br /><span class="gradient-text">algo extraordinario?</span></h2>
+          <p class="contact-desc">
+            Cuéntanos tu proyecto. Te respondemos en menos de 24 horas con una propuesta inicial.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Email</strong> hola@empresax.com</li>
+            <li><strong>Teléfono</strong> +34 900 123 456</li>
+            <li><strong>Ubicación</strong> Madrid · Remoto global</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" placeholder="Cuéntanos tu idea..." required></textarea>
+          </div>
+          <button type="submit" class="btn primary full">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-mark">X</span>
+          <span>Empresa X © 2026</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3>¡Hablemos!</h3>
+      <p>Déjanos tu email y te contactamos para agendar una llamada.</p>
+      <form id="modalForm">
+        <input type="email" placeholder="tu@email.com" required />
+        <button type="submit" class="btn primary full">Solicitar llamada</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
