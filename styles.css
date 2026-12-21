@@ -30,6 +30,18 @@ body {
   color: var(--text);
   overflow-x: hidden;
   min-height: 100vh;
+  perspective: 1200px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 38%, rgba(124, 92, 255, 0.12), transparent 24rem),
+    linear-gradient(90deg, rgba(5, 5, 8, 0.78) 0%, rgba(5, 5, 8, 0.15) 48%, transparent 75%);
 }
 
 /* ===== LOADER ===== */
@@ -332,6 +344,7 @@ h2 {
   border: none;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  transform-style: preserve-3d;
 }
 
 .btn.primary {
@@ -373,6 +386,8 @@ h2 {
   padding: 1.75rem;
   backdrop-filter: blur(12px);
   transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .card:hover {
@@ -415,6 +430,8 @@ h2 {
   padding: 2rem;
   backdrop-filter: blur(12px);
   transition: transform 0.3s, border-color 0.3s;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .project-card:hover {
