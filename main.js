@@ -20,6 +20,8 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setClearColor(0x050508, 1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 // Controls
 const controls = new OrbitControls(camera, canvas);
@@ -38,6 +40,10 @@ scene.add(ambient);
 
 const keyLight = new THREE.DirectionalLight(0x7c5cff, 1.8);
 keyLight.position.set(5, 8, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.near = 0.5;
+keyLight.shadow.camera.far = 30;
 scene.add(keyLight);
 
 const fillLight = new THREE.DirectionalLight(0x00e5c7, 0.9);
@@ -47,6 +53,21 @@ scene.add(fillLight);
 const rimLight = new THREE.PointLight(0xff4d8d, 1.2, 20);
 rimLight.position.set(0, -2, 5);
 scene.add(rimLight);
+
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(8.5, 64),
+  new THREE.MeshPhysicalMaterial({
+    color: 0x090912,
+    metalness: 0.25,
+    roughness: 0.38,
+    transparent: true,
+    opacity: 0.9
+  })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -2.48;
+floor.receiveShadow = true;
+scene.add(floor);
 
 // ========== CENTRAL LOGO "X" ==========
 const logoGroup = new THREE.Group();
@@ -68,12 +89,14 @@ function createXLogo() {
   
   const arm1 = new THREE.Mesh(armGeo, material);
   arm1.rotation.z = Math.PI / 4;
+  arm1.castShadow = true;
   logoGroup.add(arm1);
 
   const arm2 = new THREE.Mesh(armGeo, material.clone());
   arm2.material.color.set(0x00e5c7);
   arm2.material.emissive.set(0x007a6a);
   arm2.rotation.z = -Math.PI / 4;
+  arm2.castShadow = true;
   logoGroup.add(arm2);
 
   // Core glowing sphere
@@ -88,6 +111,7 @@ function createXLogo() {
     opacity: 0.95
   });
   const core = new THREE.Mesh(coreGeo, coreMat);
+  core.castShadow = true;
   logoGroup.add(core);
 
   // Outer ring
@@ -115,6 +139,7 @@ function createXLogo() {
 
 const logoParts = createXLogo();
 logoGroup.position.y = 0.3;
+logoGroup.scale.setScalar(1.18);
 
 // ========== FLOATING PARTICLES ==========
 const particleCount = 1200;
@@ -385,4 +410,19 @@ menuToggle?.addEventListener('click', () => {
     links.style.border = '1px solid rgba(255,255,255,0.08)';
     links.style.gap = '1rem';
   }
+});
+
+// Subtle pointer tilt for interface cards
+const depthCards = document.querySelectorAll('.card, .project-card');
+depthCards.forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `translateY(-6px) rotateX(${y * -8}deg) rotateY(${x * 8}deg)`;
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.transform = '';
+  });
 });
