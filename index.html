@@ -3,189 +3,717 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Empresa X — Experiencia 3D</title>
-  <meta name="description" content="Sitio web 3D oficial de Empresa X. Innovación, tecnología y diseño inmersivo." />
+  <title>Empresa X Viajes — Agencia de Viajes &amp; Experiencias a Medida</title>
+  <meta name="description" content="Diseñamos viajes a medida, lunas de miel, escapadas internacionales y viajes corporativos con asesoría personalizada y soporte 24/7 en todo el mundo." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b1f33'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c69a55' stroke-width='1.5'/%3E%3Cellipse cx='16' cy='16' rx='4.6' ry='10' fill='none' stroke='%23c69a55' stroke-width='1.4'/%3E%3Cpath d='M6.5 13h19M6.5 19h19' stroke='%23c69a55' stroke-width='1.4'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Loading screen -->
-  <div id="loader">
+  <!-- Subtle loading screen -->
+  <div id="loader" aria-hidden="true">
     <div class="loader-content">
-      <div class="loader-logo">X</div>
-      <div class="loader-bar">
-        <div class="loader-progress"></div>
+      <div class="loader-emblem">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="24" r="19" />
+          <ellipse cx="24" cy="24" rx="9" ry="19" />
+          <path d="M6.5 18h35M6.5 30h35M24 5v38" />
+        </svg>
       </div>
-      <p>Cargando experiencia 3D...</p>
+      <p class="loader-brand">EMPRESA X VIAJES</p>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
     </div>
   </div>
 
-  <!-- Canvas 3D -->
-  <canvas id="canvas3d"></canvas>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo" aria-label="Empresa X Viajes — Inicio">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="16" cy="16" r="12" />
+            <ellipse cx="16" cy="16" rx="5.5" ry="12" />
+            <path d="M4.8 12.5h22.4M4.8 19.5h22.4" />
+          </svg>
+        </span>
+        <span class="logo-copy">
+          <span class="logo-text">EMPRESA X</span>
+          <span class="logo-sub">VIAJES &amp; EXPERIENCIAS</span>
+        </span>
+      </a>
 
-  <!-- Overlay UI -->
-  <div id="ui">
-    <!-- Navigation -->
-    <nav class="navbar">
-      <div class="nav-logo">
-        <span class="logo-mark">X</span>
-        <span class="logo-text">EMPRESA X</span>
-      </div>
-      <ul class="nav-links">
-        <li><a href="#inicio" class="active" data-section="inicio">Inicio</a></li>
-        <li><a href="#servicios" data-section="servicios">Servicios</a></li>
-        <li><a href="#proyectos" data-section="proyectos">Proyectos</a></li>
-        <li><a href="#contacto" data-section="contacto">Contacto</a></li>
-      </ul>
-      <button class="nav-cta" id="ctaBtn">Hablar con nosotros</button>
-      <button class="nav-toggle" id="menuToggle" aria-label="Menú">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#destinos" data-section="destinos">Destinos</a></li>
+          <li><a href="#servicios" data-section="servicios">Servicios</a></li>
+          <li><a href="#proceso" data-section="proceso">Cómo funciona</a></li>
+          <li><a href="#testimonios" data-section="testimonios">Testimonios</a></li>
+          <li><a href="#contacto" data-section="contacto">Contacto</a></li>
+        </ul>
+      </nav>
 
-    <!-- Hero -->
-    <section id="inicio" class="section hero">
-      <div class="hero-content">
-        <p class="eyebrow">Experiencia inmersiva</p>
-        <h1>
-          El futuro se<br />
-          <span class="gradient-text">diseña en 3D</span>
-        </h1>
-        <p class="hero-sub">
-          Empresa X transforma ideas en experiencias digitales tridimensionales.
-          Tecnología, diseño y rendimiento al servicio de tu marca.
-        </p>
-        <div class="hero-actions">
-          <button class="btn primary" id="exploreBtn">Explorar en 3D</button>
-          <button class="btn secondary" id="scrollBtn">Ver servicios</button>
-        </div>
+      <div class="nav-actions">
+        <a href="tel:+5115550198" class="nav-phone" aria-label="Llamar a Empresa X Viajes">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3.5 4.5a2 2 0 0 1 2-2h1.6a1 1 0 0 1 .95.68l.85 2.55a1 1 0 0 1-.27 1.05L7.4 8a10.5 10.5 0 0 0 4.6 4.6l1.22-1.23a1 1 0 0 1 1.05-.27l2.55.85a1 1 0 0 1 .68.95v1.6a2 2 0 0 1-2 2h-.5C8.58 16.5 3.5 11.42 3.5 5v-.5Z" />
+          </svg>
+          <span>+51 1 555 0198</span>
+        </a>
+        <button class="btn btn-gold btn-sm" id="ctaBtn" type="button">Cotizar viaje</button>
+        <button class="nav-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <div class="hero-hint">
-        <span>Arrastra para rotar · Scroll para zoom</span>
-      </div>
-    </section>
+    </div>
+  </header>
 
-    <!-- Services -->
-    <section id="servicios" class="section services hidden-section">
-      <div class="section-inner">
-        <p class="eyebrow">Qué hacemos</p>
-        <h2>Servicios de <span class="gradient-text">alto impacto</span></h2>
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon">01</div>
-            <h3>Webs 3D & WebGL</h3>
-            <p>Sitios inmersivos con Three.js, interacciones fluidas y rendimiento optimizado para todos los dispositivos.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">02</div>
-            <h3>Product Visualization</h3>
-            <p>Configuradores 3D, showrooms virtuales y renders en tiempo real para e-commerce y presentaciones.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">03</div>
-            <h3>Experiencias AR/VR</h3>
-            <p>Realidad aumentada y virtual para eventos, formación y storytelling de marca.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">04</div>
-            <h3>Branding Digital</h3>
-            <p>Identidad visual, motion design y sistemas de diseño listos para el metaverso y más allá.</p>
-          </article>
-        </div>
+  <main>
+    <!-- Hero with interactive 3D Globe -->
+    <section id="inicio" class="hero">
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="canvas3d"></canvas>
       </div>
-    </section>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-    <!-- Projects -->
-    <section id="proyectos" class="section projects hidden-section">
-      <div class="section-inner">
-        <p class="eyebrow">Casos de éxito</p>
-        <h2>Proyectos <span class="gradient-text">destacados</span></h2>
-        <div class="project-grid">
-          <div class="project-card">
-            <div class="project-num">01</div>
-            <h3>Nexus Showroom</h3>
-            <p>Showroom 3D interactivo para una marca de automoción premium. +40% tiempo de sesión.</p>
-            <span class="tag">WebGL · Configurador</span>
-          </div>
-          <div class="project-card">
-            <div class="project-num">02</div>
-            <h3>Orbit Brand Hub</h3>
-            <p>Portal inmersivo con navegación espacial y storytelling 3D para lanzamiento de producto.</p>
-            <span class="tag">Three.js · Motion</span>
-          </div>
-          <div class="project-card">
-            <div class="project-num">03</div>
-            <h3>Pulse Experience</h3>
-            <p>Experiencia AR en eventos físicos sincronizada con una web 3D en tiempo real.</p>
-            <span class="tag">AR · Real-time</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contacto" class="section contact hidden-section">
-      <div class="section-inner contact-inner">
-        <div class="contact-info">
-          <p class="eyebrow">Hablemos</p>
-          <h2>¿Listo para crear<br /><span class="gradient-text">algo extraordinario?</span></h2>
-          <p class="contact-desc">
-            Cuéntanos tu proyecto. Te respondemos en menos de 24 horas con una propuesta inicial.
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow eyebrow-light">Agencia de viajes a medida · Desde 2011</p>
+          <h1>
+            El mundo, diseñado<br />
+            a tu <em>propio ritmo</em>
+          </h1>
+          <p class="hero-sub">
+            Creamos itinerarios privados, lunas de miel y viajes internacionales con vuelos preferenciales,
+            hoteles boutique seleccionados y acompañamiento real 24/7.
           </p>
-          <ul class="contact-details">
-            <li><strong>Email</strong> hola@empresax.com</li>
-            <li><strong>Teléfono</strong> +34 900 123 456</li>
-            <li><strong>Ubicación</strong> Madrid · Remoto global</li>
-          </ul>
+
+          <div class="hero-actions">
+            <a href="#destinos" class="btn btn-gold">Explorar destinos</a>
+            <button class="btn btn-outline-light" id="heroPlanBtn" type="button">Hablar con un asesor</button>
+          </div>
         </div>
-        <form class="contact-form" id="contactForm">
-          <div class="form-group">
-            <label for="name">Nombre</label>
-            <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+
+        <!-- Subtle destination readout synced with 3D globe -->
+        <aside class="globe-hud" aria-label="Explorar rutas en el globo 3D">
+          <div class="globe-readout" id="globeReadout">
+            <span class="readout-region" id="readoutRegion">América del Sur</span>
+            <strong class="readout-city" id="readoutCity">Cusco &amp; Machu Picchu</strong>
+            <div class="readout-meta">
+              <span id="readoutSeason">Mejor época: Abr – Oct</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span id="readoutFlight">1h 20m desde Lima</span>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+          <div class="globe-chips" role="group" aria-label="Seleccionar destino en el globo">
+            <button class="chip active" type="button" data-dest="cusco">Cusco</button>
+            <button class="chip" type="button" data-dest="patagonia">Patagonia</button>
+            <button class="chip" type="button" data-dest="paris">París</button>
+            <button class="chip" type="button" data-dest="santorini">Santorini</button>
+            <button class="chip" type="button" data-dest="kyoto">Kioto</button>
+            <button class="chip" type="button" data-dest="maldives">Maldivas</button>
           </div>
-          <div class="form-group">
-            <label for="message">Mensaje</label>
-            <textarea id="message" name="message" rows="4" placeholder="Cuéntanos tu idea..." required></textarea>
+          <p class="globe-hint">Arrastra el globo para girar · Selecciona un destino para enfocar la ruta</p>
+        </aside>
+      </div>
+
+      <!-- Integrated Trip Finder Bar -->
+      <div class="container search-bar-wrap">
+        <form class="search-bar" id="heroSearchForm" aria-label="Buscador rápido de cotización de viaje">
+          <div class="search-field">
+            <label for="searchDest">Destino</label>
+            <select id="searchDest" name="destination">
+              <option value="">¿A dónde quieres ir?</option>
+              <option value="Cusco & Machu Picchu">Cusco &amp; Machu Picchu, Perú</option>
+              <option value="Patagonia">Torres del Paine, Patagonia</option>
+              <option value="París">París &amp; Valle del Loira, Francia</option>
+              <option value="Santorini">Santorini &amp; Islas Cícadas, Grecia</option>
+              <option value="Kioto">Kioto &amp; Tokio, Japón</option>
+              <option value="Maldivas">Atolón de Malé, Maldivas</option>
+              <option value="Otro destino">Otro destino a medida</option>
+            </select>
           </div>
-          <button type="submit" class="btn primary full">Enviar mensaje</button>
+          <div class="search-field">
+            <label for="searchDate">Fecha estimada</label>
+            <input type="month" id="searchDate" name="date" />
+          </div>
+          <div class="search-field">
+            <label for="searchTravelers">Viajeros</label>
+            <select id="searchTravelers" name="travelers">
+              <option value="2 viajeros">2 viajeros</option>
+              <option value="1 viajero">1 viajero</option>
+              <option value="3–4 viajeros">3–4 viajeros</option>
+              <option value="5+ viajeros (grupo)">5+ viajeros (grupo)</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="searchType">Estilo</label>
+            <select id="searchType" name="style">
+              <option value="Viaje a medida">Viaje a medida</option>
+              <option value="Luna de miel">Luna de miel</option>
+              <option value="Familia">En familia</option>
+              <option value="Corporativo">Corporativo</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-navy search-submit">Solicitar propuesta</button>
         </form>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="logo-mark">X</span>
-          <span>Empresa X © 2026</span>
+    <!-- Trust Credentials Strip -->
+    <section class="trust-strip" aria-label="Indicadores de confianza">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>+15 años</strong>
+          <span>Diseñando viajes internacionales</span>
         </div>
-        <div class="footer-links">
-          <a href="#">Privacidad</a>
-          <a href="#">Términos</a>
-          <a href="#">LinkedIn</a>
-          <a href="#">Instagram</a>
+        <div class="trust-item">
+          <strong>4,800+</strong>
+          <span>Viajeros asesorados con éxito</span>
+        </div>
+        <div class="trust-item">
+          <strong>4.9 / 5</strong>
+          <span>Calificación promedio de clientes</span>
+        </div>
+        <div class="trust-item">
+          <strong>24 / 7</strong>
+          <span>Asistencia humana durante tu ruta</span>
         </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section id="destinos" class="section section-ivory">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Colección curada 2026</p>
+            <h2>Destinos destacados</h2>
+            <p class="section-lead">
+              Programas pensados con hoteles boutique, traslados privados y guías locales en español.
+              Personalizamos fechas, categoría y ritmo.
+            </p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar destinos por región">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
+            <button class="filter-btn" type="button" data-filter="america" role="tab" aria-selected="false">América</button>
+            <button class="filter-btn" type="button" data-filter="europa" role="tab" aria-selected="false">Europa</button>
+            <button class="filter-btn" type="button" data-filter="asia" role="tab" aria-selected="false">Asia &amp; Islas</button>
+          </div>
+        </div>
+
+        <div class="dest-grid" id="destGrid">
+          <!-- Cards populated cleanly from structured data in main.js? Better: static HTML for SEO + instant render + JS filter/modals -->
+          <article class="dest-card" data-region="america" data-dest-id="cusco">
+            <div class="dest-media">
+              <img src="assets/cusco.jpg" alt="Ciudadela de Machu Picchu y montañas de Cusco al amanecer" loading="lazy" width="1080" height="810" />
+              <span class="dest-badge">América del Sur</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta">
+                <span>5 días / 4 noches</span>
+                <span class="dest-rating">★ 4.9</span>
+              </div>
+              <h3>Cusco &amp; Machu Picchu</h3>
+              <p>Valle Sagrado, tren panorámico Vistadome, visita privada al amanecer y casonas boutique.</p>
+              <div class="dest-footer">
+                <div class="dest-price">
+                  <span class="price-label">Desde</span>
+                  <strong>USD 1,290</strong>
+                </div>
+                <div class="dest-card-actions">
+                  <button class="btn-link" type="button" data-action="globe" data-target="cusco">Ver ruta</button>
+                  <button class="btn btn-outline-navy btn-xs" type="button" data-action="itinerary" data-target="cusco">Ver itinerario</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" data-region="america" data-dest-id="patagonia">
+            <div class="dest-media">
+              <img src="assets/patagonia.jpg" alt="Montañas de granito y lago glaciar en Torres del Paine, Patagonia" loading="lazy" width="1080" height="810" />
+              <span class="dest-badge">Naturaleza</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta">
+                <span>7 días / 6 noches</span>
+                <span class="dest-rating">★ 5.0</span>
+              </div>
+              <h3>Patagonia &amp; Torres del Paine</h3>
+              <p>Estancias de lujo frente a glaciares, navegaciones escénicas y caminatas guiadas por el fin del mundo.</p>
+              <div class="dest-footer">
+                <div class="dest-price">
+                  <span class="price-label">Desde</span>
+                  <strong>USD 2,480</strong>
+                </div>
+                <div class="dest-card-actions">
+                  <button class="btn-link" type="button" data-action="globe" data-target="patagonia">Ver ruta</button>
+                  <button class="btn btn-outline-navy btn-xs" type="button" data-action="itinerary" data-target="patagonia">Ver itinerario</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" data-region="europa" data-dest-id="paris">
+            <div class="dest-media">
+              <img src="assets/paris.jpg" alt="Terraza parisina con vista a la Torre Eiffel al atardecer" loading="lazy" width="1080" height="810" />
+              <span class="dest-badge">Europa</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta">
+                <span>8 días / 7 noches</span>
+                <span class="dest-rating">★ 4.9</span>
+              </div>
+              <h3>París &amp; Valle del Loira</h3>
+              <p>Hoteles clásicos en Saint-Germain, entradas sin fila a museos, crucero al atardecer y castillos.</p>
+              <div class="dest-footer">
+                <div class="dest-price">
+                  <span class="price-label">Desde</span>
+                  <strong>USD 2,690</strong>
+                </div>
+                <div class="dest-card-actions">
+                  <button class="btn-link" type="button" data-action="globe" data-target="paris">Ver ruta</button>
+                  <button class="btn btn-outline-navy btn-xs" type="button" data-action="itinerary" data-target="paris">Ver itinerario</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" data-region="europa" data-dest-id="santorini">
+            <div class="dest-media">
+              <img src="assets/santorini.jpg" alt="Villas blancas sobre el acantilado de Santorini mirando al mar Egeo al atardecer" loading="lazy" width="1080" height="810" />
+              <span class="dest-badge">Luna de miel</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta">
+                <span>9 días / 8 noches</span>
+                <span class="dest-rating">★ 4.9</span>
+              </div>
+              <h3>Santorini &amp; Islas Cícladas</h3>
+              <p>Suites con terraza sobre la caldera, velero privado al atardecer, cata de vinos y Atenas histórica.</p>
+              <div class="dest-footer">
+                <div class="dest-price">
+                  <span class="price-label">Desde</span>
+                  <strong>USD 2,950</strong>
+                </div>
+                <div class="dest-card-actions">
+                  <button class="btn-link" type="button" data-action="globe" data-target="santorini">Ver ruta</button>
+                  <button class="btn btn-outline-navy btn-xs" type="button" data-action="itinerary" data-target="santorini">Ver itinerario</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" data-region="asia" data-dest-id="kyoto">
+            <div class="dest-media">
+              <img src="assets/kyoto.jpg" alt="Pagoda histórica en Kioto rodeada de cerezos en flor al amanecer" loading="lazy" width="1080" height="810" />
+              <span class="dest-badge">Asia</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta">
+                <span>11 días / 10 noches</span>
+                <span class="dest-rating">★ 5.0</span>
+              </div>
+              <h3>Kioto &amp; Tokio Esencial</h3>
+              <p>Ryokan tradicional con onsen privado, tren bala Shinkansen, ceremonias culturales y alta gastronomía.</p>
+              <div class="dest-footer">
+                <div class="dest-price">
+                  <span class="price-label">Desde</span>
+                  <strong>USD 3,420</strong>
+                </div>
+                <div class="dest-card-actions">
+                  <button class="btn-link" type="button" data-action="globe" data-target="kyoto">Ver ruta</button>
+                  <button class="btn btn-outline-navy btn-xs" type="button" data-action="itinerary" data-target="kyoto">Ver itinerario</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest-card" data-region="asia" data-dest-id="maldives">
+            <div class="dest-media">
+              <img src="assets/maldives.jpg" alt="Villas sobre el agua en una laguna turquesa en Maldivas" loading="lazy" width="1080" height="810" />
+              <span class="dest-badge">Islas &amp; Playa</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta">
+                <span>6 días / 5 noches</span>
+                <span class="dest-rating">★ 5.0</span>
+              </div>
+              <h3>Maldivas en Villa Privada</h3>
+              <p>Hidroavión desde Malé, villa sobre el agua con piscina infinita, todo incluido gourmet y arrecife privado.</p>
+              <div class="dest-footer">
+                <div class="dest-price">
+                  <span class="price-label">Desde</span>
+                  <strong>USD 3,890</strong>
+                </div>
+                <div class="dest-card-actions">
+                  <button class="btn-link" type="button" data-action="globe" data-target="maldives">Ver ruta</button>
+                  <button class="btn btn-outline-navy btn-xs" type="button" data-action="itinerary" data-target="maldives">Ver itinerario</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios" class="section section-sand">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="eyebrow">Nuestros servicios</p>
+          <h2>Cada detalle resuelto antes de despegar</h2>
+          <p class="section-lead">
+            Nos encargamos de la planificación completa para que tú solo te preocupes por disfrutar el viaje.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="14" cy="14" r="10.5" />
+                <polygon points="18.5,9.5 15.8,15.8 9.5,18.5 12.2,12.2" />
+              </svg>
+            </div>
+            <h3>Itinerarios a medida</h3>
+            <p>Diseñamos rutas personalizadas combinando vuelos, hoteles, experiencias culturales y traslados según tu presupuesto y ritmo.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M24 6.5 13 17.5M24 6.5l-6.5 17-4.5-6-6-4.5L24 6.5Z" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Vuelos &amp; Hotelería</h3>
+            <p>Tarifas negociadas con aerolíneas internacionales y acceso a beneficios exclusivos en hoteles boutique 4 y 5 estrellas.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 23.5s-8.5-5.2-8.5-11.4A4.8 4.8 0 0 1 14 9a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.4-8.5 11.4Z" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Lunas de miel &amp; Celebraciones</h3>
+            <p>Escapadas románticas, aniversarios y viajes privados con upgrades de habitación, cenas especiales y recepción VIP.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="4" y="8" width="20" height="15" rx="2.5" />
+                <path d="M10 8V6.2A1.7 1.7 0 0 1 11.7 4.5h4.6A1.7 1.7 0 0 1 18 6.2V8M4 14h20" />
+              </svg>
+            </div>
+            <h3>Viajes corporativos</h3>
+            <p>Gestión ejecutiva de boletos, congresos, viajes de incentivo y facturación centralizada con cambios flexibles.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works (Deep Maritime Band) -->
+    <section id="proceso" class="section section-navy">
+      <div class="container">
+        <div class="section-header light">
+          <div>
+            <p class="eyebrow eyebrow-light">Atención sin fricción</p>
+            <h2>Cómo planificamos tu próximo viaje</h2>
+          </div>
+          <p class="section-lead light">
+            Un asesor dedicado te acompaña desde la primera llamada hasta tu regreso a casa.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <h3>Conversamos tu idea</h3>
+            <p>Nos cuentas fechas, destinos soñados, estilo de hospedaje e inversión estimada en una llamada breve o por WhatsApp.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <h3>Presentamos tu propuesta</h3>
+            <p>En menos de 24 horas recibes un itinerario claro con opciones de vuelos, hoteles verificados, experiencias y precio transparente.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <h3>Viajas con respaldo 24/7</h3>
+            <p>Confirmamos reservas, documentación y seguros. Durante todo el viaje tienes contacto directo con tu asesor ante cualquier cambio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonios" class="section section-ivory">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="eyebrow">Historias reales</p>
+          <h2>Lo que dicen nuestros viajeros</h2>
+        </div>
+
+        <div class="testimonial-wrap">
+          <blockquote class="testimonial-card" id="testimonialCard">
+            <p class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="testimonial-quote" id="testimonialQuote">
+              “Organizaron nuestra luna de miel en Santorini y Atenas con un nivel de detalle increíble. Desde los traslados privados hasta la cena sobre la caldera, todo salió exactamente como lo imaginamos.”
+            </p>
+            <div class="testimonial-author">
+              <strong id="testimonialName">Camila &amp; Diego Morales</strong>
+              <span id="testimonialTrip">Luna de miel · Santorini &amp; Atenas</span>
+            </div>
+          </blockquote>
+
+          <div class="testimonial-controls">
+            <button class="icon-btn" id="prevTestimonial" type="button" aria-label="Testimonio anterior">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12.5 15 7.5 10l5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="testimonial-dots" id="testimonialDots" role="tablist" aria-label="Seleccionar testimonio"></div>
+            <button class="icon-btn" id="nextTestimonial" type="button" aria-label="Siguiente testimonio">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7.5 15l5-5-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Quote Form -->
+    <section id="contacto" class="section section-sand">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <p class="eyebrow">Asesoría personalizada</p>
+          <h2>Empecemos a diseñar tu próxima escapada</h2>
+          <p class="section-lead">
+            Déjanos los datos de tu viaje ideal. Un especialista te enviará una propuesta personalizada en menos de 24 horas hábiles.
+          </p>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Teléfono / WhatsApp</dt>
+              <dd>+51 1 555 0198 · +51 987 654 321</dd>
+            </div>
+            <div>
+              <dt>Correo electrónico</dt>
+              <dd>reservas@empresaxviajes.com</dd>
+            </div>
+            <div>
+              <dt>Oficina principal</dt>
+              <dd>Av. El Derby 254, Santiago de Surco · Lima, Perú</dd>
+            </div>
+            <div>
+              <dt>Horario de atención</dt>
+              <dd>Lunes a viernes 9:00 – 19:00 · Sábados 9:30 – 14:00</dd>
+            </div>
+          </dl>
+
+          <p class="contact-guarantee">
+            Cotización sin compromiso · Seguro de viaje opcional · Pagos seguros en USD o soles.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nombre completo</label>
+                <input type="text" id="name" name="name" placeholder="Ej. Valeria Mendoza" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">WhatsApp o teléfono</label>
+                <input type="tel" id="phone" name="phone" placeholder="+51 999 000 000" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="nombre@correo.com" required />
+              </div>
+              <div class="form-group">
+                <label for="destination">Destino de interés</label>
+                <select id="destination" name="destination">
+                  <option value="Cusco & Machu Picchu">Cusco &amp; Machu Picchu</option>
+                  <option value="Patagonia">Patagonia &amp; Torres del Paine</option>
+                  <option value="París">París &amp; Valle del Loira</option>
+                  <option value="Santorini">Santorini &amp; Islas Cícladas</option>
+                  <option value="Kioto">Kioto &amp; Tokio</option>
+                  <option value="Maldivas">Maldivas</option>
+                  <option value="Otro destino">Otro destino internacional</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="travelDate">Fecha aproximada</label>
+                <input type="month" id="travelDate" name="travelDate" />
+              </div>
+              <div class="form-group">
+                <label for="travelers">Número de viajeros</label>
+                <select id="travelers" name="travelers">
+                  <option value="2 viajeros">2 viajeros</option>
+                  <option value="1 viajero">1 viajero</option>
+                  <option value="3–4 viajeros">3–4 viajeros</option>
+                  <option value="5+ viajeros">5+ viajeros</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Cuéntanos qué te gustaría incluir</label>
+              <textarea id="message" name="message" rows="3" placeholder="Categoría de hotel, vuelos desde tu ciudad, ocasión especial..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-navy full">Enviar solicitud de cotización</button>
+            <p class="form-feedback hidden" id="contactFeedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="nav-logo">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="16" cy="16" r="12" />
+                <ellipse cx="16" cy="16" rx="5.5" ry="12" />
+                <path d="M4.8 12.5h22.4M4.8 19.5h22.4" />
+              </svg>
+            </span>
+            <span class="logo-copy">
+              <span class="logo-text">EMPRESA X</span>
+              <span class="logo-sub">VIAJES &amp; EXPERIENCIAS</span>
+            </span>
+          </div>
+          <p class="footer-about">
+            Agencia especializada en viajes internacionales a medida, lunas de miel y turismo corporativo con acompañamiento personalizado.
+          </p>
+        </div>
+
+        <div>
+          <h4>Destinos</h4>
+          <ul>
+            <li><a href="#destinos" data-quick-filter="america">Sudamérica &amp; Perú</a></li>
+            <li><a href="#destinos" data-quick-filter="europa">Europa Clásica</a></li>
+            <li><a href="#destinos" data-quick-filter="asia">Asia &amp; Japón</a></li>
+            <li><a href="#destinos" data-quick-filter="asia">Islas &amp; Playa</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Viajes a medida</a></li>
+            <li><a href="#servicios">Lunas de miel</a></li>
+            <li><a href="#servicios">Viajes corporativos</a></li>
+            <li><a href="#servicios">Seguros de viaje</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Atención</h4>
+          <ul>
+            <li><a href="#contacto">Cotizar un viaje</a></li>
+            <li><a href="tel:+5115550198">+51 1 555 0198</a></li>
+            <li><a href="mailto:reservas@empresaxviajes.com">reservas@empresaxviajes.com</a></li>
+            <li><span>Lima, Perú · Atención global</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Empresa X Viajes. Todos los derechos reservados.</span>
+        <div class="footer-legal">
+          <a href="#contacto">Política de privacidad</a>
+          <a href="#contacto">Términos y condiciones</a>
+          <a href="#contacto">Libro de reclamaciones</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Itinerary Detail Modal -->
+  <div id="itineraryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="itinTitle">
+    <div class="modal-backdrop" data-close-modal="itineraryModal"></div>
+    <div class="modal-panel modal-lg">
+      <button class="modal-close" type="button" data-close-modal="itineraryModal" aria-label="Cerrar">&times;</button>
+      <div class="itin-grid">
+        <div class="itin-photo-col">
+          <img id="itinImg" src="" alt="" />
+          <div class="itin-photo-meta">
+            <span id="itinRegion"></span>
+            <strong id="itinPrice"></strong>
+          </div>
+        </div>
+        <div class="itin-content-col">
+          <p class="eyebrow" id="itinDuration"></p>
+          <h3 id="itinTitle"></h3>
+          <p class="itin-summary" id="itinSummary"></p>
+
+          <h4>Itinerario sugerido</h4>
+          <ul class="itin-days" id="itinDays"></ul>
+
+          <h4>Incluye</h4>
+          <ul class="itin-includes" id="itinIncludes"></ul>
+
+          <div class="itin-actions">
+            <button type="button" class="btn btn-gold full" id="itinQuoteBtn">Cotizar este itinerario</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Modal -->
-  <div id="modal" class="modal hidden">
-    <div class="modal-backdrop"></div>
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <h3>¡Hablemos!</h3>
-      <p>Déjanos tu email y te contactamos para agendar una llamada.</p>
-      <form id="modalForm">
-        <input type="email" placeholder="tu@email.com" required />
-        <button type="submit" class="btn primary full">Solicitar llamada</button>
-      </form>
+  <!-- Quick Quote Modal -->
+  <div id="quoteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+    <div class="modal-backdrop" data-close-modal="quoteModal"></div>
+    <div class="modal-panel modal-sm">
+      <button class="modal-close" type="button" data-close-modal="quoteModal" aria-label="Cerrar">&times;</button>
+      <div id="quoteModalFormWrap">
+        <p class="eyebrow">Respuesta en menos de 24 h</p>
+        <h3 id="quoteModalTitle">Solicita tu cotización</h3>
+        <p class="modal-sub">Cuéntanos brevemente tu plan y un asesor especialista te contactará.</p>
+        <form id="modalForm" novalidate>
+          <div class="form-group">
+            <label for="mName">Nombre</label>
+            <input type="text" id="mName" placeholder="Tu nombre completo" required />
+          </div>
+          <div class="form-group">
+            <label for="mEmail">Correo electrónico</label>
+            <input type="email" id="mEmail" placeholder="tu@correo.com" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mDest">Destino</label>
+              <input type="text" id="mDest" placeholder="Ej. Santorini" />
+            </div>
+            <div class="form-group">
+              <label for="mTravelers">Viajeros</label>
+              <input type="text" id="mTravelers" placeholder="2 viajeros" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mDate">Fecha aproximada / notas</label>
+            <input type="text" id="mDate" placeholder="Ej. Julio 2026 · Luna de miel" />
+          </div>
+          <button type="submit" class="btn btn-gold full">Enviar solicitud</button>
+        </form>
+      </div>
+      <div id="quoteModalSuccess" class="modal-success hidden">
+        <div class="success-check" aria-hidden="true">✓</div>
+        <h3>¡Solicitud recibida!</h3>
+        <p>Gracias por confiar en Empresa X Viajes. Este es un formulario de demostración; en producción tu asesor te responderá en menos de 24 horas.</p>
+        <button type="button" class="btn btn-navy full" data-close-modal="quoteModal">Volver al sitio</button>
+      </div>
     </div>
   </div>
 
@@ -196,9 +724,6 @@
       "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
     }
   }
-  </script>
-  <script>
-    setTimeout(() => document.getElementById('loader')?.classList.add('done'), 2200);
   </script>
   <script type="module" src="main.js"></script>
 </body>
